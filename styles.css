@@ -417,3 +417,66 @@ h2 { font-size: 32px; font-weight: 700; letter-spacing: -.9px; line-height: 1.25
   .project-carousel, .project-carousel .project-card { transition: none; }
   .project-carousel > .project-grid { scroll-behavior: auto; }
 }
+
+/* ===== Project card visuals (moved here from inline styles in index.html) ===== */
+
+/* Automata Lab: the exported DFA diagram */
+.automata-visual { background: #0d1723; }
+.automata-visual > img {
+  position: absolute;
+  inset: 48px 18px auto;
+  width: calc(100% - 36px);
+  height: calc(100% - 90px);
+  object-fit: contain;
+}
+
+/* Sales Ranking Extractor: file flow and two headline figures */
+.sales-visual { background: #142a2b; }
+.sales-visual .sales-art {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--mono);
+  color: #d5eee4;
+}
+.sales-visual .sales-files {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #a8c4b9;
+}
+.sales-visual .sales-figures {
+  display: flex;
+  gap: 28px;
+  padding: 17px 0;
+  border-top: 1px solid #35564c;
+  border-bottom: 1px solid #35564c;
+}
+.sales-visual .sales-figure {
+  font-size: 29px;
+  line-height: 1.2;
+  color: #d5eee4;
+}
+.sales-visual .sales-figure.highlight { color: #a8ebc3; }
+.sales-visual .sales-figure-label {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+  color: #a8c4b9;
+}
+
+/* Mishwar: a screenshot of the landing page */
+.mishwar-visual { background: #142336; }
+.mishwar-visual > img {
+  position: absolute;
+  inset: 55px 24px auto;
+  width: calc(100% - 48px);
+  height: calc(100% - 105px);
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 7px;
+}

@@ -1,9 +1,25 @@
-const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+// Shared behaviour for every page of the portfolio. Each part checks that its elements exist,
+// so the same file works on the home page and on the project pages.
+//
+//   1. Footer year
+//   2. Light/dark theme switch   (theme.js applies the saved theme before the page paints)
+//   3. Home: project filters and carousel
+//   4. Project pages: highlight the sidebar link of the section in view
+
+// ===== 1. Footer year =====
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+// ===== 2. Light/dark theme switch =====
+// The choice is saved in localStorage under 'portfolio-theme'. Where the browser supports view
+// transitions, the new theme grows out of the switch as a circle.
 const toggle = document.querySelector('.theme-toggle');
 const root = document.documentElement;
 let changingTheme = false;
-const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
-const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
+const sunIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
+const moonIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
 function syncTheme() {
   if (!toggle) return;
   const isDark = root.dataset.theme !== 'light';
@@ -14,13 +30,19 @@ function syncTheme() {
 }
 function setTheme(theme) {
   root.dataset.theme = theme;
-  try { localStorage.setItem('portfolio-theme', theme); } catch {}
+  try {
+    localStorage.setItem('portfolio-theme', theme);
+  } catch {}
   syncTheme();
 }
 async function changeTheme() {
   if (changingTheme) return;
   const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  if (typeof document.startViewTransition !== 'function' || typeof root.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (
+    typeof document.startViewTransition !== 'function' ||
+    typeof root.animate !== 'function' ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
     setTheme(theme);
     return;
   }
@@ -36,7 +58,11 @@ async function changeTheme() {
     await transition.ready;
     const reveal = root.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 600, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+      {
+        duration: 600,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        pseudoElement: '::view-transition-new(root)',
+      },
     );
     await reveal.finished;
     await transition.finished;
@@ -50,6 +76,10 @@ async function changeTheme() {
 }
 syncTheme();
 toggle?.addEventListener('click', changeTheme);
+
+// ===== 3. Home: project filters and carousel =====
+// Each .project-card has a data-category that matches a filter button's data-filter.
+// The carousel keeps one card centred ("current"); arrows, keys and swipes move between cards.
 const filters = [...document.querySelectorAll('[data-filter]')];
 const cards = [...document.querySelectorAll('.project-card')];
 const carousel = document.querySelector('.project-carousel');
@@ -81,7 +111,8 @@ function centerCard(card, behavior = 'instant') {
   if (!track || !card) return;
   const item = card.getBoundingClientRect();
   const viewport = track.getBoundingClientRect();
-  const left = track.scrollLeft + item.left + item.width / 2 - viewport.left - track.clientWidth / 2;
+  const left =
+    track.scrollLeft + item.left + item.width / 2 - viewport.left - track.clientWidth / 2;
   track.scrollTo({ left, behavior });
 }
 function layoutCarousel(force = false) {
@@ -121,24 +152,41 @@ function applyFilter(value) {
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
-  cards.forEach(card => { card.hidden = value !== 'all' && card.dataset.category !== value; });
+  cards.forEach(card => {
+    card.hidden = value !== 'all' && card.dataset.category !== value;
+  });
   const visible = visibleCards();
   visible.forEach((card, index) => {
     card.setAttribute('role', 'group');
     card.setAttribute('aria-roledescription', 'slide');
-    card.setAttribute('aria-label', `${index + 1} of ${visible.length}: ${card.querySelector('h3 a').textContent}`);
+    card.setAttribute(
+      'aria-label',
+      `${index + 1} of ${visible.length}: ${card.querySelector('h3 a').textContent}`,
+    );
   });
   const count = document.querySelector('.project-count');
-  if (count) count.textContent = `${visible.length} ${visible.length === 1 ? 'project' : 'projects'}`;
+  if (count)
+    count.textContent = `${visible.length} ${visible.length === 1 ? 'project' : 'projects'}`;
   selectCard(visible[0]);
   layoutCarousel(true);
 }
-const filterHashes = { all: '#projects', guc: '#guc-projects', independent: '#independent-projects' };
-const hashFilters = { '#guc-projects': 'guc', '#academic-projects': 'guc', '#independent-projects': 'independent' };
-filters.forEach(button => button.addEventListener('click', () => {
-  applyFilter(button.dataset.filter);
-  history.replaceState(null, '', filterHashes[button.dataset.filter] || '#projects');
-}));
+// Links such as /#guc-projects open the page with that filter chosen.
+const filterHashes = {
+  all: '#projects',
+  guc: '#guc-projects',
+  independent: '#independent-projects',
+};
+const hashFilters = {
+  '#guc-projects': 'guc',
+  '#academic-projects': 'guc',
+  '#independent-projects': 'independent',
+};
+filters.forEach(button =>
+  button.addEventListener('click', () => {
+    applyFilter(button.dataset.filter);
+    history.replaceState(null, '', filterHashes[button.dataset.filter] || '#projects');
+  }),
+);
 function filterHash() {
   if (filters.length) applyFilter(hashFilters[location.hash] || 'all');
 }
@@ -150,20 +198,37 @@ if (track && carousel) {
   document.querySelector('.carousel-controls').hidden = false;
   previousProject.addEventListener('click', () => stepProject(-1));
   nextProject.addEventListener('click', () => stepProject(1));
-  track.addEventListener('scroll', () => {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
-      scrollFrame = 0;
-      selectCard(nearestCard());
-    });
-    clearTimeout(scrollIdleTimer);
-    scrollIdleTimer = setTimeout(() => {
-      requestedCard = null;
-      selectCard(nearestCard());
-    }, 150);
-  }, { passive: true });
+  track.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollFrame)
+        scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = 0;
+          selectCard(nearestCard());
+        });
+      clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(() => {
+        requestedCard = null;
+        selectCard(nearestCard());
+      }, 150);
+    },
+    { passive: true },
+  );
   // Native swipes and trackpad gestures choose the physically centered card.
-  track.addEventListener('pointerdown', () => { requestedCard = null; }, { passive: true });
-  track.addEventListener('wheel', () => { requestedCard = null; }, { passive: true });
+  track.addEventListener(
+    'pointerdown',
+    () => {
+      requestedCard = null;
+    },
+    { passive: true },
+  );
+  track.addEventListener(
+    'wheel',
+    () => {
+      requestedCard = null;
+    },
+    { passive: true },
+  );
   track.addEventListener('keydown', event => {
     if (event.target !== track) return;
     const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -190,12 +255,15 @@ if (track && carousel) {
     const bounds = carousel.getBoundingClientRect();
     if (bounds.top >= innerHeight - 32 || bounds.bottom <= 0) {
       carousel.classList.add('reveal-pending');
-      const revealObserver = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          carousel.classList.remove('reveal-pending');
-          revealObserver.disconnect();
-        }
-      }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+      const revealObserver = new IntersectionObserver(
+        entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            carousel.classList.remove('reveal-pending');
+            revealObserver.disconnect();
+          }
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+      );
       revealObserver.observe(carousel);
       reducedMotion.addEventListener('change', event => {
         if (event.matches) {
@@ -207,5 +275,27 @@ if (track && carousel) {
   }
 }
 
-const sectionLinks=[...document.querySelectorAll('.project-sidebar nav a')];
-if(sectionLinks.length&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){sectionLinks.forEach(a=>{const active=a.hash==='#'+e.target.id;a.classList.toggle('section-active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}})},{rootMargin:'-15% 0px -65% 0px'});sectionLinks.forEach(a=>{const target=document.getElementById(a.hash.slice(1));if(target)observer.observe(target)})}
+// ===== 4. Project pages: highlight the sidebar link of the section in view =====
+// Each sidebar link points at a section id (href="#eerd"). A section counts as "in view"
+// when it crosses a band from 15% to 35% down the screen.
+const sectionLinks = [...document.querySelectorAll('.project-sidebar nav a')];
+if (sectionLinks.length && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        sectionLinks.forEach(link => {
+          const active = link.hash === '#' + entry.target.id;
+          link.classList.toggle('section-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    },
+    { rootMargin: '-15% 0px -65% 0px' },
+  );
+  sectionLinks.forEach(link => {
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) observer.observe(section);
+  });
+}

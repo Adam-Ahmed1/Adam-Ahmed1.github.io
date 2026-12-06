@@ -170,6 +170,17 @@ function applyFilter(value) {
   selectCard(visible[0]);
   layoutCarousel(true);
 }
+// Fill in each filter button's count ("07") from the cards, so adding a card is enough.
+function countProjects() {
+  filters.forEach(button => {
+    const label = button.querySelector('span');
+    const value = button.dataset.filter;
+    const total = cards.filter(card => value === 'all' || card.dataset.category === value).length;
+    if (label) label.textContent = String(total).padStart(2, '0');
+  });
+}
+countProjects();
+
 // Links such as /#guc-projects open the page with that filter chosen.
 const filterHashes = {
   all: '#projects',

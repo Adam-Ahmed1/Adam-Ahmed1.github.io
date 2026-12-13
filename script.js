@@ -161,7 +161,7 @@ function applyFilter(value) {
     card.setAttribute('aria-roledescription', 'slide');
     card.setAttribute(
       'aria-label',
-      `${index + 1} of ${visible.length}: ${card.querySelector('h3 a').textContent}`,
+      `${index + 1} of ${visible.length}: ${(card.querySelector('h3 a') || card.querySelector('h3')).textContent}`,
     );
   });
   const count = document.querySelector('.project-count');

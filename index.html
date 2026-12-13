@@ -79,8 +79,8 @@
       <div class="project-toolbar">
         <!-- Filters match each card's data-category. script.js fills in the counts. -->
         <div class="project-filters" role="group" aria-label="Filter projects">
-          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All projects <span>07</span></button>
-          <button type="button" class="filter-button" data-filter="guc" aria-pressed="false">GUC Projects <span>04</span></button>
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All projects <span>08</span></button>
+          <button type="button" class="filter-button" data-filter="guc" aria-pressed="false">GUC Projects <span>05</span></button>
           <button type="button" class="filter-button" data-filter="independent" aria-pressed="false">Independent <span>03</span></button>
         </div>
         <!-- script.js shows these arrows when the cards don't all fit. -->
@@ -88,12 +88,12 @@
           <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous project" aria-controls="project-carousel-track" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <span class="carousel-position" role="status" aria-live="polite" aria-atomic="true">1 / 7</span>
+          <span class="carousel-position" role="status" aria-live="polite" aria-atomic="true">1 / 8</span>
           <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next project" aria-controls="project-carousel-track">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
           </button>
         </div>
-        <span class="project-count visually-hidden" role="status" aria-live="polite">7 projects</span>
+        <span class="project-count visually-hidden" role="status" aria-live="polite">8 projects</span>
       </div>
 
       <div class="project-carousel" role="region" aria-roledescription="carousel" aria-labelledby="projects-title">
@@ -219,6 +219,28 @@
               <div class="card-links">
                 <a href="projects/magym-logistics/">Explore the project <span aria-hidden="true">→</span></a>
                 <a href="https://github.com/Adam-Ahmed1/magym-logistics">Source ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Er8y -->
+          <article class="project-card" data-category="guc">
+            <div class="project-visual">
+              <div class="visual-topline"><span>PYTHON · WEBSOCKETS</span></div>
+              <img src="assets/er8y-stats.png" width="1220" height="660" alt="The Er8y server dashboard with live connections, messages per second and relay time." loading="lazy">
+              <span class="image-label">Team project · Live server dashboard</span>
+            </div>
+            <div class="project-card-body">
+              <h3>Er8y</h3>
+              <p>A CSEN 503 team chat app: phones connect to a Flask server over Wi-Fi and chat one-to-one or in rooms. I built the transport layer: message ACKs, resending after a reconnect, and delivering missed messages at login.</p>
+              <ul class="tags" aria-label="Er8y technologies">
+                <li>Python</li>
+                <li>Flask</li>
+                <li>WebSockets</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="card-links">
+                <a href="https://github.com/Adam-Ahmed1/Networks-Project">Source ↗</a>
               </div>
             </div>
           </article>

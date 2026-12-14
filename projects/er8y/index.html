@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Er8y, a real-time chat app built by a four-person team for CSEN 503. Adam Ibrahim built its transport and reliability layer.">
+  <title>Er8y · Adam Ibrahim</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="Adam Ibrahim, home">ai<span>.</span><span class="brand-slash" aria-hidden="true">/</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="documentation-layout">
+    <aside class="project-sidebar">
+      <a class="sidebar-back" href="../../#projects">← All projects</a>
+      <p class="sidebar-title">Er8y</p>
+    </aside>
+    <main class="case-study" id="main">
+      <section class="intro case-intro" aria-labelledby="project-name">
+        <p class="eyebrow">GUC PROJECT · CSEN 503 · NOV — DEC 2026</p>
+        <h1 id="project-name">Er8y<span>.</span></h1>
+        <p class="lead">Real-time chat over a local network.</p>
+        <p class="summary">A four-person team project. A laptop runs the server, and phones on the same Wi-Fi open the chat in their browsers, with nothing to install.</p>
+        <ul class="tags" aria-label="Project technologies">
+          <li>Python</li>
+          <li>Flask</li>
+          <li>WebSockets</li>
+          <li>JavaScript</li>
+        </ul>
+        <div class="intro-links">
+          <a class="link" href="https://github.com/Adam-Ahmed1/Networks-Project">Source on GitHub ↗</a>
+        </div>
+      </section>
+      <section aria-labelledby="part-title">
+        <h2 id="part-title">My part</h2>
+        <p>I led the design and owned transport and reliability: making sure every message arrives exactly once, even when a phone drops off the network.</p>
+        <ul class="feature-list">
+          <li>The server acknowledges every message.</li>
+          <li>Unacknowledged messages are resent after a reconnect, and duplicates are ignored.</li>
+          <li>Messages sent to an offline phone arrive at its next login.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <dl class="project-facts">
+          <div>
+            <dt>Test setup</dt>
+            <dd>Four phones and a laptop on one hotspot</dd>
+          </div>
+          <div>
+            <dt>Messages lost</dt>
+            <dd>0 of 420</dd>
+          </div>
+          <div>
+            <dt>Median time to acknowledgement</dt>
+            <dd>31–90 ms</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Adam Ibrahim</span>
+  </footer>
+  <script src="../../script.js"></script>
+</body>
+</html>
